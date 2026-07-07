@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Hotel-Manger-API",
+    "_postman_id": "12345678-abcd-1234-abcd-123456789000",
+    "description": "Simple Hotel Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "hotel_id",
+      "value": "1"
+    }
+  ],
+
+  "item": [
+
+    {
+      "name": "Create Customer (Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/hotel",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Rahul\",\n  \"email\":\"rahul@gmail.com\",\n  \"phone\":\"9876543210\",\n  \"course\":\"BCA\"\n}"
+        }
+      }
+    },
+
+    {
+      "name": "Create Duplicate Email (409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/hotel",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Rahul\",\n  \"email\":\"rahul@gmail.com\",\n  \"phone\":\"9876543210\",\n  \"course\":\"BCA\"\n}"
+        }
+      }
+    },
+
+    {
+      "name": "Create Missing Field (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/hotel",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Only Name\"\n}"
+        }
+      }
+    },
+
+    {
+      "name": "Get All Customers",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/hotel?page=1&limit=5"
+      }
+    },
+
+    {
+      "name": "Search Customer",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/hotel?page=1&limit=5&search=BCA"
+      }
+    },
+
+    {
+      "name": "Get Customer By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/hotel/{{hotel_id}}"
+      }
+    },
+
+    {
+      "name": "Update Customer",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/hotel/{{hotel_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Updated Rahul\",\n  \"email\":\"updated@gmail.com\",\n  \"phone\":\"9999999999\",\n  \"course\":\"MCA\"\n}"
+        }
+      }
+    },
+
+    {
+      "name": "Delete Customer",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/hotel/{{hotel_id}}"
+      }
+    }
+
+  ]
+}
